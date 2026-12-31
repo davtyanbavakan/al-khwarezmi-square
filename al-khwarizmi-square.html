@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="bauhaus">
+  <title>Լրացրու՛ քառակուսին ալ-Խորեզմիի նման</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* 2. Armenian-first font stack */
+      --font-headline: 'Noto Sans Armenian', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Armenian', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Armenian', 'Space Grotesk', sans-serif;
+      --font-math: 'Space Grotesk', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 3. Shared semantic, focus, type scale, spacing, motion */
+      --positive: #136f3a;
+      --on-positive: #ffffff;
+      --warning: #9a5b00;
+      --focus: var(--tertiary);
+
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .math {
+      font-family: var(--font-math);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Bauhaus containers */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-tight {
+      padding: var(--space-md);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+    }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: 0;
+    }
+
+    /* Hero section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .figure-tile {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .figure-tile--featured {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .figure-tile--solved {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-tile--featured .figure-label { color: var(--on-primary-container); }
+    .figure-tile--solved .figure-label { color: var(--on-positive); }
+
+    .figure-value {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    /* Preset switcher */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .preset-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-inline-end: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Main interactive workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .board-card {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .puzzle-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* SVG interactive slot & piece classes */
+    .slot-target {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .slot-target .slot-rect {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 2;
+      stroke-dasharray: 6 4;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .slot-target.is-drop-ready .slot-rect {
+      fill: var(--surface-container-high);
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 3;
+    }
+
+    .slot-target.is-drop-hover .slot-rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 3;
+      stroke-dasharray: none;
+    }
+
+    .slot-target.is-placed {
+      cursor: pointer;
+    }
+
+    .piece-center-fill {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 3;
+    }
+
+    .piece-arm-fill {
+      fill: var(--tertiary);
+      stroke: var(--outline);
+      stroke-width: 3;
+    }
+
+    .piece-corner-fill {
+      fill: var(--secondary);
+      stroke: var(--outline);
+      stroke-width: 3;
+    }
+
+    .piece-badge-bg {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+
+    .svg-label-dark {
+      fill: var(--on-surface);
+      font-family: var(--font-math);
+      font-weight: 700;
+    }
+
+    .svg-label-light {
+      fill: var(--on-tertiary);
+      font-family: var(--font-math);
+      font-weight: 700;
+    }
+
+    .svg-label-muted {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-math);
+      font-weight: 600;
+    }
+
+    .svg-bracket {
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .svg-bracket-accent {
+      stroke: var(--tertiary);
+      stroke-width: 3;
+      fill: none;
+    }
+
+    /* Inline celebration / feedback banner */
+    .stage-banner {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 52px;
+    }
+
+    .stage-banner.is-cross {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .stage-banner.is-complete {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Exploration x-slider box */
+    .slider-panel {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .slider-field {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-field label {
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 92px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--background);
+      font-family: var(--font-math);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .num-input:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    .live-test-readout {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      border-radius: var(--rounded);
+    }
+
+    .live-test-readout.is-match {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Right column: Piece tray + Step controller + Ledger */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .tray-piece {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 118px;
+      padding: var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--background);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      text-align: center;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .tray-piece:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .tray-piece.is-selected {
+      outline: 3px solid var(--tertiary);
+      outline-offset: 2px;
+      background: var(--surface-container-high);
+    }
+
+    .tray-piece:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .tray-swatch {
+      border: var(--border-medium);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .tray-swatch--center {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tray-swatch--arm {
+      width: 46px;
+      height: 28px;
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .tray-swatch--corner {
+      width: 34px;
+      height: 34px;
+      background: var(--secondary);
+      position: relative;
+    }
+
+    .tray-swatch--corner span {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+      padding: 0 3px;
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .tray-title {
+      font-weight: 700;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+    }
+
+    .tray-count {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+    }
+
+    /* Guided steps list */
+    .steps-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      text-align: start;
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .step-btn.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .step-btn.is-current {
+      border-color: var(--tertiary);
+      box-shadow: 3px 3px 0 var(--tertiary);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-math);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    .step-btn.is-done .step-num {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .step-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .step-btn.is-done .step-text span {
+      color: var(--on-primary-container);
+    }
+
+    /* Equation derivation ledger */
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .ledger-table th {
+      text-align: start;
+      background: var(--surface-container-high);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--border-thick);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .ledger-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .ledger-table td.num-col {
+      text-align: end;
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ledger-row-total td {
+      border-top: var(--border-thick);
+      border-bottom: 0;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Drag ghost */
+    .drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-math);
+      font-weight: 700;
+      opacity: 0.94;
+      will-change: transform;
+    }
+
+    /* Section 2: Historical & Algebraic Explanations */
+    .comparison-table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    .comparison-table th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      text-align: start;
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .comparison-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .form-chip {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background: var(--background);
+    }
+
+    .form-chip--active {
+      background: var(--primary-container);
+      border-width: 3px;
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .form-chip .math {
+      display: block;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Mini Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      text-align: start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--outline);
+    }
+
+    .quiz-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.4em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 3: Printable Cardboard Blueprints */
+    .blueprint-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .scale-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .blueprint-sheet {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--on-primary);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .blueprint-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cut-dashed {
+      stroke: var(--outline);
+      stroke-width: 2;
+      stroke-dasharray: 7 4;
+    }
+
+    .blueprint-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .blueprint-spec-tile {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive container & viewport queries */
+    @container (max-width: 460px) {
+      .board-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .status-strip {
+        grid-template-columns: 1fr;
+      }
+      .tray-grid {
+        grid-template-columns: 1fr;
+      }
+      .block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Stylesheet for A4 Cardboard Templates */
+    @media print {
+      body {
+        background: var(--on-primary);
+        color: var(--outline);
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: 0;
+      }
+      .blueprint-section {
+        border-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      .blueprint-sheet {
+        border: 2px solid var(--outline);
+        box-shadow: none;
+        padding: 8mm;
+        page-break-inside: avoid;
+      }
+      .blueprint-checklist {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & LIVE STATUS -->
+    <header class="section-open section-open--black no-print">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Երկրաչափական հանրահաշվի արհեստանոց · 9-րդ դար</span>
+          <h1 class="title">Լրացրու՛ քառակուսին <mark>ալ-Խորեզմիի</mark> նման</h1>
+          <p class="lede">
+            Ավելի քան 1200 տարի առաջ Բաղդադի «Իմաստության տան» գիտնական Մուհամմադ ալ-Խորեզմին
+            քառակուսային հավասարումները լուծում էր առանց <span class="math">x</span> և <span class="math">=</span> նշանների՝
+            պատկերները լրացնելով մինչև կատարյալ քառակուսի։ Հավաքի՛ր մասերը, տես բանաձևի երկրաչափական ծնունդը
+            և տպիր իրական ստվարաթղթե կաղապարը։
+          </p>
+
+          <div class="preset-bar" role="group" aria-label="Հավասարումների օրինակներ">
+            <span class="preset-label">Հավասարում՝</span>
+            <button type="button" class="btn btn-active" id="preset-eq_10_39" onclick="selectPreset('eq_10_39')">
+              <span class="math">x² + 10x = 39</span>
+            </button>
+            <button type="button" class="btn" id="preset-eq_8_20" onclick="selectPreset('eq_8_20')">
+              <span class="math">x² + 8x = 20</span>
+            </button>
+            <button type="button" class="btn" id="preset-eq_12_64" onclick="selectPreset('eq_12_64')">
+              <span class="math">x² + 12x = 64</span>
+            </button>
+            <button type="button" class="btn" id="preset-eq_4_21" onclick="selectPreset('eq_4_21')">
+              <span class="math">x² + 4x = 21</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-strip" aria-live="polite">
+          <div class="figure-tile figure-tile--featured">
+            <span class="figure-label">Հավաքված մակերես</span>
+            <span class="figure-value" id="stat-area">0 / 64</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-label">Մեծ քառակուսու կողմ</span>
+            <span class="figure-value" id="stat-side">x + 5</span>
+          </div>
+          <div class="figure-tile" id="stat-x-tile">
+            <span class="figure-label">Անհայտ արմատ (x)</span>
+            <span class="figure-value" id="stat-x">?</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKBENCH -->
+    <main class="workbench-grid no-print">
+
+      <!-- LEFT: INTERACTIVE GEOMETRIC BOARD -->
+      <section class="block board-card" aria-label="Երկրաչափական հավաքման դաշտ">
+        <div class="board-header">
+          <div>
+            <span class="kicker kicker-blue">Ինտերակտիվ մոդել</span>
+            <h2 class="section-heading" id="board-eq-title">Հավասարում՝ <span class="math">x² + 10x = 39</span></h2>
+          </div>
+          <div class="board-actions">
+            <button type="button" class="btn btn-primary" id="btn-solve-all" onclick="assembleAllSteps()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Հավաքել ամբողջը
+            </button>
+            <button type="button" class="btn" id="btn-reset-board" onclick="handleResetBoard(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Սկսել նորից
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-banner" id="stage-banner" aria-live="polite">
+          <span>Քաշի՛ր կամ սեղմի՛ր աջ վահանակի պատկերները՝ <span class="math">x²</span> քառակուսին ու <span class="math">4</span> ուղղանկյունները տեղադրելու համար։</span>
+        </div>
+
+        <div class="svg-stage" id="svg-stage">
+          <svg id="puzzle-svg" class="puzzle-svg" viewBox="0 0 490 460" role="img" aria-label="Ալ-Խորեզմիի քառակուսու լրացման երկրաչափական դաշտ"></svg>
+        </div>
+
+        <!-- EXPLORATION SLIDER FOR x -->
+        <div class="slider-panel">
+          <div class="slider-row">
+            <div class="slider-field">
+              <label for="slider-test-x">Փորձարկի՛ր <span class="math">x</span>-ի արժեքը՝ տեսնելու մակերեսի փոփոխությունը</label>
+              <input type="range" id="slider-test-x" min="1" max="6" step="0.5" value="3" oninput="syncXFromSlider(this.value)">
+            </div>
+            <div class="slider-field" style="flex: 0 0 auto;">
+              <label for="input-test-x"><span class="math">x</span> արժեքը</label>
+              <input type="number" id="input-test-x" class="num-input" min="1" max="6" step="0.5" value="3" oninput="syncXFromNumber(this.value)">
+            </div>
+          </div>
+          <div class="live-test-readout is-match" id="live-test-readout">
+            Երբ <span class="math">x = 3</span>՝ խաչի մակերեսը = <span class="math">3² + 10(3) = 39</span> (Ճիշտ է, մեծ քառակուսին՝ <span class="math">8 × 8 = 64</span>)
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: PIECE TRAY, STEP ASSEMBLY, DERIVATION LEDGER -->
+      <aside class="sidebar-stack" style="display: flex;">
+
+        <!-- PIECE TRAY -->
+        <section class="block block-tight" aria-label="Պատկերների տուփ">
+          <span class="kicker kicker-yellow">1. Պատկերների պահեստ</span>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            Քաշի՛ր պատկերը դաշտի համապատասխան վանդակի վրա կամ սեղմի՛ր՝ ավտոմատ տեղադրելու համար։
+          </p>
+          <div class="tray-grid">
+            <button type="button" class="tray-piece" id="tray-center" data-piece-type="center" aria-label="Կենտրոնական x քառակուսի պատկեր">
+              <div class="tray-swatch tray-swatch--center">x²</div>
+              <span class="tray-title">Կենտրոնական քառակուսի</span>
+              <span class="tray-count" id="count-center">1 / 1</span>
+            </button>
+
+            <button type="button" class="tray-piece" id="tray-arm" data-piece-type="arm" aria-label="Ուղղանկյուն թև 2.5x">
+              <div class="tray-swatch tray-swatch--arm" id="tray-arm-swatch">2.5x</div>
+              <span class="tray-title" id="tray-arm-title">Ուղղանկյուն (2.5 × x)</span>
+              <span class="tray-count" id="count-arm">4 / 4</span>
+            </button>
+
+            <button type="button" class="tray-piece" id="tray-corner" data-piece-type="corner" aria-label="Անկյունային քառակուսի 2.5 անգամ 2.5">
+              <div class="tray-swatch tray-swatch--corner"><span id="tray-corner-swatch">6.25</span></div>
+              <span class="tray-title" id="tray-corner-title">Անկյունային քառակուսի</span>
+              <span class="tray-count" id="count-corner">4 / 4</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- GUIDED STEP-BY-STEP BUTTONS -->
+        <section class="block block-tight" aria-label="Քայլ առ քայլ հավաքում">
+          <span class="kicker">2. Քայլ առ քայլ ալգորիթմ</span>
+          <div class="steps-list">
+            <button type="button" class="step-btn is-current" id="step-btn-1" onclick="triggerGuidedStep(1)">
+              <span class="step-num">1</span>
+              <div class="step-text">
+                <strong>Դի՛ր <span class="math">x²</span> քառակուսին կենտրոնում</strong>
+                <span>Կողմի երկարությունը՝ <span class="math">x</span>, մակերեսը՝ <span class="math">x²</span>։</span>
+              </div>
+            </button>
+
+            <button type="button" class="step-btn" id="step-btn-2" onclick="triggerGuidedStep(2)">
+              <span class="step-num">2</span>
+              <div class="step-text">
+                <strong id="step2-title">Կցի՛ր <span class="math">4</span> հատ <span class="math">2.5x</span> ուղղանկյուն</strong>
+                <span id="step2-desc">Բաժանելով <span class="math">10x</span>-ը <span class="math">4</span> մասի՝ խաչի մակերեսը դառնում է <span class="math">39</span>։</span>
+              </div>
+            </button>
+
+            <button type="button" class="step-btn" id="step-btn-3" onclick="triggerGuidedStep(3)">
+              <span class="step-num">3</span>
+              <div class="step-text">
+                <strong id="step3-title">Լրացրու՛ <span class="math">4</span> անկյունը (<span class="math">4 × 6.25 = 25</span>)</strong>
+                <span id="step3-desc">Անկյունները փակելով՝ կազմում ենք լրիվ մեծ քառակուսի։</span>
+              </div>
+            </button>
+
+            <button type="button" class="step-btn" id="step-btn-4" onclick="triggerGuidedStep(4)">
+              <span class="step-num">4</span>
+              <div class="step-text">
+                <strong id="step4-title">Հաշվի՛ր կողմը՝ <span class="math">x + 5 = 8 ⇒ x = 3</span></strong>
+                <span id="step4-desc">Մեծ քառակուսու մակերեսը՝ <span class="math">39 + 25 = 64</span>, կողմը՝ <span class="math">√64 = 8</span>։</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- DERIVATION LEDGER -->
+        <section class="block block-tight" aria-label="Մակերեսների հաշվեկշիռ">
+          <span class="kicker kicker-blue">3. Երկրաչափական հաշվեկշիռ</span>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Բաղադրիչ</th>
+                <th style="text-align: end;">Մակերես</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <tr>
+                <td>Կենտրոնական <span class="math">x²</span> քառակուսի</td>
+                <td class="num-col" id="ledger-center">0</td>
+              </tr>
+              <tr>
+                <td id="ledger-arms-label">Չորս ուղղանկյուն (<span class="math">4 × 2.5x</span>)</td>
+                <td class="num-col" id="ledger-arms">0</td>
+              </tr>
+              <tr>
+                <td><strong>Խաչաձև պատկեր (սկզբնական)</strong></td>
+                <td class="num-col" id="ledger-cross">0 / 39</td>
+              </tr>
+              <tr>
+                <td id="ledger-corners-label">Չորս անկյուն (<span class="math">4 × 6.25</span>)</td>
+                <td class="num-col" id="ledger-corners">0 / 25</td>
+              </tr>
+              <tr class="ledger-row-total">
+                <td>Ամբողջ քառակուսի</td>
+                <td class="num-col" id="ledger-total">0 / 64</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </aside>
+    </main>
+
+    <hr class="divider no-print">
+
+    <!-- SECTION 2: MATHEMATICAL & HISTORICAL EXPLANATION -->
+    <section class="section-open section-open--red no-print" aria-label="Տեսական բացատրություն և պատմական համեմատություն">
+      <span class="kicker">Պատմական համատեքստ և մաթեմատիկական վերլուծություն</span>
+      <h2 class="section-heading">Ինչպե՞ս էր մտածում ալ-Խորեզմին առանց ժամանակակից նշանների</h2>
+      <p style="max-width: 65ch;">
+        820 թ. Բաղդադի «Իմաստության տանը» գրված <em>«Համառոտ գիրք լրացման և հակադրման հաշվարկի մասին»</em>
+        (Քիթաբ ալ-մուխտասար ֆի հիսաբ ալ-ջաբր վալ-մուկաբալա) աշխատության մեջ Մուհամմադ ալ-Խորեզմին
+        չէր օգտագործում <span class="math">x</span>, <span class="math">+</span> կամ <span class="math">=</span> նշանները։
+        Ամբողջ հավասարումը նա ձևակերպում էր բառերով և ապացուցում քառակուսիների ու ուղղանկյունների մակերեսներով։
+      </p>
+
+      <div class="comparison-table-wrap" style="margin-top: var(--space-md);">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Քայլ</th>
+              <th>Ալ-Խորեզմիի բառային մեթոդ (9-րդ դար)</th>
+              <th>Երկրաչափական իմաստ</th>
+              <th>Ժամանակակից գրառում</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="math"><strong>1</strong></td>
+              <td>«Մեկ քառակուսին և տասը արմատը հավասար են երեսունինը թվի։»</td>
+              <td>Կառուցում ենք <span class="math">x²</span> քառակուսին և <span class="math">10x</span> ընդհանուր մակերեսով ուղղանկյունը։</td>
+              <td class="math">x² + 10x = 39</td>
+            </tr>
+            <tr>
+              <td class="math"><strong>2</strong></td>
+              <td>«Բաժանիր արմատների քանակը (10) չորս հավասար մասի՝ կստացվի երկուսուկես։»</td>
+              <td>Քառակուսու 4 կողմերին կցում ենք <span class="math">2.5 × x</span> չորս հավասար ուղղանկյուն՝ ստանալով <span class="math">39</span> մակերեսով խաչ։</td>
+              <td class="math">x² + 4(2.5x) = 39</td>
+            </tr>
+            <tr>
+              <td class="math"><strong>3</strong></td>
+              <td>«Բազմապատկիր երկուսուկեսը ինքն իրենով՝ կստանաս վեց ու քառորդ, իսկ չորս անկյունում՝ քսանհինգ։»</td>
+              <td>Լրացնում ենք չորս <span class="math">2.5 × 2.5</span> դատարկ անկյունները՝ ավելացնելով <span class="math">4 × 6.25 = 25</span>։</td>
+              <td class="math">x² + 10x + 25 = 39 + 25</td>
+            </tr>
+            <tr>
+              <td class="math"><strong>4</strong></td>
+              <td>«Գումարիր երեսունիննին՝ կստանաս վաթսունչորս։ Հանիր արմատը՝ ութ, և հանիր հինգը՝ կմնա երեք։»</td>
+              <td>Մեծ քառակուսու մակերեսը <span class="math">64</span> է, կողմը՝ <span class="math">8</span>։ Հանելով երկու <span class="math">2.5</span> եզրերը՝ մնում է <span class="math">x = 3</span>։</td>
+              <td class="math">(x + 5)² = 64 ⇒ x + 5 = 8 ⇒ x = 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-cards" style="margin-top: var(--space-lg);">
+        <article class="block">
+          <span class="kicker kicker-yellow">Հիմնարար գործողություններ</span>
+          <h3 class="section-heading">«Ալ-Ջաբր» և «Ալ-Մուկաբալա»</h3>
+          <p>
+            Հավասարումները լուծելուց առաջ ալ-Խորեզմին բերում էր դրանք պարզագույն դրական տեսքի՝ երկու գործողությամբ.
+          </p>
+          <ul style="padding-inline-start: 1.25rem; margin: 0;">
+            <li style="margin-bottom: var(--space-xs);">
+              <strong>Ալ-Ջաբր (լրացում / վերականգնում)՝</strong> բացասական («պակասող») անդամը տեղափոխել հավասարման մյուս կողմ՝ գումարելով երկու կողմին (օրինակ՝ <span class="math">x² = 40x − 4x²</span> դառնում է <span class="math">5x² = 40x</span>)։ Հենց այս բառից էլ ծագել է <strong>«ալգեբրա»</strong> տերմինը։
+            </li>
+            <li>
+              <strong>Ալ-Մուկաբալա (հակադրում / կրճատում)՝</strong> միացնել և կրճատել նույն տիպի դրական անդամները երկու կողմերում (օրինակ՝ <span class="math">x² + 14 = x + 5</span> դառնում է <span class="math">x² + 9 = x</span>)։
+            </li>
+          </ul>
+        </article>
+
+        <article class="block">
+          <span class="kicker kicker-blue">6 դասական տեսակ</span>
+          <h3 class="section-heading">Քառակուսային հավասարումների դասակարգումը</h3>
+          <p style="margin-bottom: var(--space-xs);">
+            Քանի որ 9-րդ դարի երկրաչափական մոտեցումը գործում էր միայն դրական գործակիցներով, ալ-Խորեզմին առանձնացրեց 6 կանոնիկ տեսակ.
+          </p>
+          <div class="forms-grid">
+            <div class="form-chip"><span class="math">1. ax² = bx</span><span>Քառակուսին հավասար է արմատների</span></div>
+            <div class="form-chip"><span class="math">2. ax² = c</span><span>Քառակուսին հավասար է թվի</span></div>
+            <div class="form-chip"><span class="math">3. bx = c</span><span>Արմատները հավասար են թվի</span></div>
+            <div class="form-chip form-chip--active"><span class="math">4. ax² + bx = c</span><span>Մեր խնդիրը՝ x² + 10x = 39</span></div>
+            <div class="form-chip"><span class="math">5. ax² + c = bx</span><span>Քառակուսին ու թիվը հավասար են արմատների</span></div>
+            <div class="form-chip"><span class="math">6. bx + c = ax²</span><span>Արմատներն ու թիվը հավասար են քառակուսու</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK -->
+      <div style="margin-top: var(--space-xl);">
+        <span class="kicker">Ինքնաստուգում</span>
+        <h3 class="section-heading">Ստուգի՛ր երկրաչափական ընկալումդ</h3>
+        <div class="quiz-grid" id="quiz-container">
+          <article class="quiz-card" data-q="0">
+            <strong>1. Ինչո՞ւ ենք <span class="math">x² + 10x = 39</span> հավասարման մեջ <span class="math">10x</span>-ը բաժանում <span class="math">4</span> ուղղանկյան, և ոչ թե <span class="math">3</span>-ի։</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0)">Քանի որ կենտրոնական <span class="math">x²</span> քառակուսին ունի <span class="math">4</span> հավասար կողմ</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1)">Քանի որ <span class="math">39</span>-ը բաժանվում է <span class="math">4</span>-ի</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2)">Քանի որ <span class="math">10</span>-ը բաժանվում է <span class="math">4</span>-ի առանց տասնորդականի</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-0" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card" data-q="1">
+            <strong>2. Ի՞նչ մակերես ունի <span class="math">4</span> անկյունային քառակուսիներից յուրաքանչյուրը և նրանց գումարը։</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0)">Յուրաքանչյուրը՝ <span class="math">5</span>, գումարը՝ <span class="math">20</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1)">Յուրաքանչյուրը՝ <span class="math">6.25</span>, գումարը՝ <span class="math">25</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2)">Յուրաքանչյուրը՝ <span class="math">2.5</span>, գումարը՝ <span class="math">10</span></button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card" data-q="2">
+            <strong>3. Ինչո՞ւ ալ-Խորեզմին չէր նշում <span class="math">x = −13</span> երկրորդ արմատը։</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0)">Որովհետև բացասական երկարությամբ քառակուսի գոյություն չունի երկրաչափության մեջ</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1)">Որովհետև <span class="math">(−13)² + 10(−13)</span> հավասար չէ <span class="math">39</span>-ի</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2)">Որովհետև <span class="math">64</span>-ը չունի բացասական քառակուսի արմատ</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider no-print">
+
+    <!-- SECTION 3: PRINTABLE CARDBOARD BLUEPRINTS -->
+    <section class="section-open section-open--yellow blueprint-section" aria-label="Տպվող ստվարաթղթե կաղապարներ">
+      <div class="no-print">
+        <span class="kicker kicker-yellow">Գործնական առաջադրանք դասարանում</span>
+        <h2 class="section-heading">Ստվարաթղթե փազլի կտրման գծագիր (A4 կաղապար)</h2>
+        <p style="max-width: 65ch;">
+          Ընտրի՛ր մասշտաբը, տպիր թերթը A4 ստվարաթղթի կամ հաստ թղթի վրա, կտրիր կետագծերով և դասարանի առջև
+          իրական կտորներով ցուցադրիր <span class="math" id="bp-eq-text">x² + 10x = 39</span> հավասարման երկրաչափական լուծումը։
+        </p>
+
+        <div class="blueprint-controls">
+          <div class="scale-group" role="group" aria-label="Տպագրության մասշտաբ">
+            <span class="preset-label">Մասշտաբ (1 միավոր)՝</span>
+            <button type="button" class="btn" id="scale-1" onclick="setBlueprintScale(1)">1 սմ</button>
+            <button type="button" class="btn btn-active" id="scale-1.5" onclick="setBlueprintScale(1.5)">1.5 սմ</button>
+            <button type="button" class="btn" id="scale-2" onclick="setBlueprintScale(2)">2 սմ</button>
+          </div>
+
+          <div class="board-actions">
+            <button type="button" class="btn btn-primary" onclick="printBlueprint()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Տպել կաղապարը (A4)
+            </button>
+            <button type="button" class="btn btn-blue" onclick="downloadBlueprintPng()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Ներբեռնել գծագիրը (PNG)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="blueprint-sheet">
+        <svg id="blueprint-svg" class="blueprint-svg" viewBox="0 0 820 520" role="img" aria-label="Տպվող ստվարաթղթե կաղապարների գծագիր"></svg>
+      </div>
+
+      <div class="blueprint-checklist" id="blueprint-specs">
+        <div class="blueprint-spec-tile">
+          <span class="figure-label">1 հատ կենտրոնական քառակուսի (<span class="math">x²</span>)</span>
+          <strong class="math" id="spec-center">4.5 սմ × 4.5 սմ (մակերես՝ 9)</strong>
+        </div>
+        <div class="blueprint-spec-tile">
+          <span class="figure-label">4 հատ ուղղանկյուն թև (<span class="math">2.5x</span>)</span>
+          <strong class="math" id="spec-arm">4.5 սմ × 3.75 սմ (մակերես՝ 7.5)</strong>
+        </div>
+        <div class="blueprint-spec-tile">
+          <span class="figure-label">4 հատ անկյունային քառակուսի (<span class="math">2.5×2.5</span>)</span>
+          <strong class="math" id="spec-corner">3.75 սմ × 3.75 սմ (մակերես՝ 6.25)</strong>
+        </div>
+        <div class="blueprint-spec-tile">
+          <span class="figure-label">Հիմքի ամբողջ շրջանակ (<span class="math">(x + 5)²</span>)</span>
+          <strong class="math" id="spec-total">12 սմ × 12 սմ (մակերես՝ 64)</strong>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer no-print">
+      <span>Աղբյուրներ՝ Մուհամմադ ալ-Խորեզմի «Համառոտ գիրք լրացման և հակադրման հաշվարկի մասին» (820 թ.), Հայերեն Վիքիպեդիա և ուսումնական նախագիծ «Ալ-Խորեզմին և հանրահաշվի ծագումը»։</span>
+      <span id="save-status-indicator" aria-live="polite">Վիճակը պատրաստ է</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PRESETS = {
+      eq_10_39: {
+        id: 'eq_10_39',
+        b: 10,
+        c: 39,
+        xSol: 3,
+        w: 2.5,
+        cornerArea: 6.25,
+        cornersTotal: 25,
+        totalArea: 64,
+        sideSol: 8,
+        formula: `x² + 10x = 39`,
+        phrase: `Քառակուսին և տասը արմատը հավասար են երեսունինը թվի։`,
+        sideFormula: `x + 5 = 8`
+      },
+      eq_8_20: {
+        id: 'eq_8_20',
+        b: 8,
+        c: 20,
+        xSol: 2,
+        w: 2,
+        cornerArea: 4,
+        cornersTotal: 16,
+        totalArea: 36,
+        sideSol: 6,
+        formula: `x² + 8x = 20`,
+        phrase: `Քառակուսին և ութ արմատը հավասար են քսան թվի։`,
+        sideFormula: `x + 4 = 6`
+      },
+      eq_12_64: {
+        id: 'eq_12_64',
+        b: 12,
+        c: 64,
+        xSol: 4,
+        w: 3,
+        cornerArea: 9,
+        cornersTotal: 36,
+        totalArea: 100,
+        sideSol: 10,
+        formula: `x² + 12x = 64`,
+        phrase: `Քառակուսին և տասներկու արմատը հավասար են վաթսունչորս թվի։`,
+        sideFormula: `x + 6 = 10`
+      },
+      eq_4_21: {
+        id: 'eq_4_21',
+        b: 4,
+        c: 21,
+        xSol: 3,
+        w: 1,
+        cornerArea: 1,
+        cornersTotal: 4,
+        totalArea: 25,
+        sideSol: 5,
+        formula: `x² + 4x = 21`,
+        phrase: `Քառակուսին և չորս արմատը հավասար են քսանմեկ թվի։`,
+        sideFormula: `x + 2 = 5`
+      }
+    };
+
+    const SLOTS = [
+      { id: 'corner-tl', type: 'corner', row: 0, col: 0, label: 'Անկյուն ՎՁ' },
+      { id: 'arm-top',   type: 'arm',    row: 0, col: 1, orient: 'h', label: 'Վերևի թև' },
+      { id: 'corner-tr', type: 'corner', row: 0, col: 2, label: 'Անկյուն ՎԱ' },
+      { id: 'arm-left',  type: 'arm',    row: 1, col: 0, orient: 'v', label: 'Ձախ թև' },
+      { id: 'center',    type: 'center', row: 1, col: 1, label: 'Կենտրոն' },
+      { id: 'arm-right', type: 'arm',    row: 1, col: 2, orient: 'v', label: 'Աջ թև' },
+      { id: 'corner-bl', type: 'corner', row: 2, col: 0, label: 'Անկյուն ՍՁ' },
+      { id: 'arm-bot',   type: 'arm',    row: 2, col: 1, orient: 'h', label: 'Ներքևի թև' },
+      { id: 'corner-br', type: 'corner', row: 2, col: 2, label: 'Անկյուն ՍԱ' }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        correct: 0,
+        okMsg: `Ճիշտ է․ քառակուսու 4 կողմերին սիմետրիկ կցելու համար 10x-ը բաժանվում է 4 հավասար ուղղանկյան՝ 2.5x։`,
+        badMsg: `Ուշադի՛ր նայիր քառակուսուն․ կենտրոնական քառակուսին ունի 4 կողմ, ուստի 10x-ը բաժանվում է 4 հավասար մասի (10 ÷ 4 = 2.5)։`
+      },
+      {
+        correct: 1,
+        okMsg: `Ճիշտ է․ յուրաքանչյուր անկյուն ունի 2.5 × 2.5 = 6.25 մակերես, իսկ 4 անկյունը միասին՝ 25։`,
+        badMsg: `Հաշվենք միասին․ յուրաքանչյուր անկյան կողմը 2.5 է, ուրեմն մակերեսը՝ 2.5 × 2.5 = 6.25, իսկ 4 հատը՝ 25։`
+      },
+      {
+        correct: 0,
+        okMsg: `Ճիշտ է․ ալ-Խորեզմին x-ը դիտարկում էր որպես իրական հատվածի երկարություն, որը չի կարող բացասական լինել։`,
+        badMsg: `Երկրաչափական մոդելում x-ը քառակուսու կողմի երկարությունն է, այդ պատճառով դիտարկվում է միայն դրական արմատը (x = 3)։`
+      }
+    ];
+
+    const appState = {
+      presetId: 'eq_10_39',
+      placedSlots: [],
+      selectedTrayType: null,
+      testX: 3,
+      blueprintScale: 1.5,
+      quizAnswers: {}
+    };
+
+    let dragSession = null;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function fmtNum(n) {
+      const rounded = Math.round(n * 100) / 100;
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+    }
+
+    function getPreset() {
+      return PRESETS[appState.presetId] || PRESETS.eq_10_39;
+    }
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      return el;
+    }
+
+    async function persistState() {
+      const indicator = document.getElementById('save-status-indicator');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            presetId: appState.presetId,
+            placedSlots: appState.placedSlots.slice(),
+            testX: appState.testX,
+            blueprintScale: appState.blueprintScale,
+            quizAnswers: Object.assign({}, appState.quizAnswers)
+          });
+          if (indicator) indicator.textContent = `Առաջընթացը պահպանված է`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `Պահպանման սխալ`;
+        }
+      }
+    }
+
+    function getCounts() {
+      let center = 0;
+      let arm = 0;
+      let corner = 0;
+      appState.placedSlots.forEach(function (id) {
+        const slot = SLOTS.find(function (s) { return s.id === id; });
+        if (!slot) return;
+        if (slot.type === 'center') center += 1;
+        if (slot.type === 'arm') arm += 1;
+        if (slot.type === 'corner') corner += 1;
+      });
+      return {
+        centerPlaced: center,
+        armPlaced: arm,
+        cornerPlaced: corner,
+        centerLeft: 1 - center,
+        armLeft: 4 - arm,
+        cornerLeft: 4 - corner
+      };
+    }
+
+    function renderPuzzleSvg() {
+      const svg = document.getElementById('puzzle-svg');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const p = getPreset();
+      const curX = appState.testX;
+      const w = p.w;
+      const totalUnits = curX + 2 * w;
+      const boardSpan = 290;
+      const scale = boardSpan / Math.max(totalUnits, p.sideSol);
+      const pxW = w * scale;
+      const pxX = curX * scale;
+      const actualSpan = pxX + 2 * pxW;
+      const ox = 76 + (boardSpan - actualSpan) / 2;
+      const oy = 74 + (boardSpan - actualSpan) / 2;
+
+      const colX = [ox, ox + pxW, ox + pxW + pxX];
+      const colW = [pxW, pxX, pxW];
+      const rowY = [oy, oy + pxW, oy + pxW + pxX];
+      const rowH = [pxW, pxX, pxW];
+
+      const allPlaced = appState.placedSlots.length === 9;
+      const crossPlaced = appState.placedSlots.includes('center') &&
+        SLOTS.filter(function (s) { return s.type === 'arm'; })
+          .every(function (s) { return appState.placedSlots.includes(s.id); });
+
+      // Subtle background grid lines
+      const gridGroup = createSvgEl('g', { 'aria-hidden': 'true' });
+      const bgRect = createSvgEl('rect', {
+        x: ox,
+        y: oy,
+        width: actualSpan,
+        height: actualSpan,
+        fill: getCssVar('--background'),
+        stroke: getCssVar('--outline-variant'),
+        'stroke-width': 1.5
+      });
+      gridGroup.appendChild(bgRect);
+      svg.appendChild(gridGroup);
+
+      // Render 9 slots
+      SLOTS.forEach(function (slot) {
+        const sx = colX[slot.col];
+        const sy = rowY[slot.row];
+        const sw = colW[slot.col];
+        const sh = rowH[slot.row];
+        const isPlaced = appState.placedSlots.includes(slot.id);
+        const isDropReady = !isPlaced && (
+          (dragSession && dragSession.pieceType === slot.type) ||
+          (appState.selectedTrayType === slot.type)
+        );
+
+        const g = createSvgEl('g', {
+          class: 'slot-target' + (isPlaced ? ' is-placed' : '') + (isDropReady ? ' is-drop-ready' : ''),
+          'data-slot-id': slot.id,
+          'data-slot-type': slot.type,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': slot.label + (isPlaced ? ' (տեղադրված է, սեղմեք հանելու համար)' : ' (դատարկ վանդակ)')
+        });
+
+        g.addEventListener('click', function () {
+          handleSlotClick(slot.id);
+        });
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handleSlotClick(slot.id);
+          }
+        });
+
+        if (!isPlaced) {
+          const rect = createSvgEl('rect', {
+            class: 'slot-rect',
+            x: sx + 2,
+            y: sy + 2,
+            width: Math.max(4, sw - 4),
+            height: Math.max(4, sh - 4)
+          });
+          g.appendChild(rect);
+
+          const hintText = slot.type === 'center'
+            ? `x²`
+            : slot.type === 'arm'
+              ? `${fmtNum(w)}x`
+              : `${fmtNum(p.cornerArea)}`;
+          const txt = createSvgEl('text', {
+            x: sx + sw / 2,
+            y: sy + sh / 2 + 5,
+            'text-anchor': 'middle',
+            'font-size': slot.type === 'center' ? 18 : 13,
+            class: 'svg-label-muted'
+          });
+          txt.textContent = hintText;
+          g.appendChild(txt);
+        } else {
+          const fillClass = slot.type === 'center'
+            ? 'piece-center-fill'
+            : slot.type === 'arm'
+              ? 'piece-arm-fill'
+              : 'piece-corner-fill';
+
+          const rect = createSvgEl('rect', {
+            class: fillClass,
+            x: sx,
+            y: sy,
+            width: sw,
+            height: sh
+          });
+          g.appendChild(rect);
+
+          if (slot.type === 'center') {
+            const showSub = sw >= 70;
+            const label = createSvgEl('text', {
+              x: sx + sw / 2,
+              y: sy + sh / 2 + (showSub ? -4 : 6),
+              'text-anchor': 'middle',
+              'font-size': sw < 56 ? 16 : 22,
+              class: 'svg-label-dark'
+            });
+            label.textContent = `x²`;
+            g.appendChild(label);
+
+            if (showSub) {
+              const sub = createSvgEl('text', {
+                x: sx + sw / 2,
+                y: sy + sh / 2 + 18,
+                'text-anchor': 'middle',
+                'font-size': 12.5,
+                class: 'svg-label-dark'
+              });
+              sub.textContent = `${fmtNum(curX)} × ${fmtNum(curX)} = ${fmtNum(curX * curX)}`;
+              g.appendChild(sub);
+            }
+          } else if (slot.type === 'arm') {
+            const compact = sw < 68;
+            const label = createSvgEl('text', {
+              x: sx + sw / 2,
+              y: sy + sh / 2 + 5,
+              'text-anchor': 'middle',
+              'font-size': compact ? 12 : Math.min(15, Math.max(11, Math.min(sw, sh) * 0.28)),
+              class: 'svg-label-light'
+            });
+            label.textContent = compact ? `${fmtNum(w)}x` : `${fmtNum(w)}x (${fmtNum(w * curX)})`;
+            g.appendChild(label);
+          } else {
+            // Corner square: red fill with crisp high-contrast paper badge for text
+            const badgeW = Math.min(sw - 6, 52);
+            const badgeH = Math.min(sh - 6, 24);
+            const badge = createSvgEl('rect', {
+              class: 'piece-badge-bg',
+              x: sx + (sw - badgeW) / 2,
+              y: sy + (sh - badgeH) / 2,
+              width: badgeW,
+              height: badgeH
+            });
+            g.appendChild(badge);
+
+            const label = createSvgEl('text', {
+              x: sx + sw / 2,
+              y: sy + sh / 2 + 4.5,
+              'text-anchor': 'middle',
+              'font-size': sw < 42 ? 10.5 : 12.5,
+              class: 'svg-label-dark'
+            });
+            label.textContent = `${fmtNum(p.cornerArea)}`;
+            g.appendChild(label);
+          }
+        }
+        svg.appendChild(g);
+      });
+
+      // Top dimension segments: w | x | w
+      const topDimY = oy - 16;
+      const topSegments = [
+        { x1: colX[0], x2: colX[0] + colW[0], text: `${fmtNum(w)}` },
+        { x1: colX[1], x2: colX[1] + colW[1], text: `x (${fmtNum(curX)})` },
+        { x1: colX[2], x2: colX[2] + colW[2], text: `${fmtNum(w)}` }
+      ];
+      topSegments.forEach(function (seg) {
+        const line = createSvgEl('path', {
+          d: `M ${seg.x1 + 2} ${topDimY + 5} L ${seg.x1 + 2} ${topDimY} L ${seg.x2 - 2} ${topDimY} L ${seg.x2 - 2} ${topDimY + 5}`,
+          class: 'svg-bracket'
+        });
+        svg.appendChild(line);
+        const t = createSvgEl('text', {
+          x: (seg.x1 + seg.x2) / 2,
+          y: topDimY - 6,
+          'text-anchor': 'middle',
+          'font-size': 13,
+          class: 'svg-label-dark'
+        });
+        t.textContent = seg.text;
+        svg.appendChild(t);
+      });
+
+      // Left dimension segments: w | x | w
+      const leftDimX = ox - 16;
+      const leftSegments = [
+        { y1: rowY[0], y2: rowY[0] + rowH[0], text: `${fmtNum(w)}` },
+        { y1: rowY[1], y2: rowY[1] + rowH[1], text: `x` },
+        { y1: rowY[2], y2: rowY[2] + rowH[2], text: `${fmtNum(w)}` }
+      ];
+      leftSegments.forEach(function (seg) {
+        const line = createSvgEl('path', {
+          d: `M ${leftDimX + 5} ${seg.y1 + 2} L ${leftDimX} ${seg.y1 + 2} L ${leftDimX} ${seg.y2 - 2} L ${leftDimX + 5} ${seg.y2 - 2}`,
+          class: 'svg-bracket'
+        });
+        svg.appendChild(line);
+        const t = createSvgEl('text', {
+          x: leftDimX - 8,
+          y: (seg.y1 + seg.y2) / 2 + 4,
+          'text-anchor': 'end',
+          'font-size': 13,
+          class: 'svg-label-dark'
+        });
+        t.textContent = seg.text;
+        svg.appendChild(t);
+      });
+
+      // Bottom total side bracket: x + 2w = side
+      const botY = oy + actualSpan + 22;
+      const botBracket = createSvgEl('path', {
+        d: `M ${ox} ${botY - 6} L ${ox} ${botY} L ${ox + actualSpan} ${botY} L ${ox + actualSpan} ${botY - 6}`,
+        class: allPlaced ? 'svg-bracket-accent' : 'svg-bracket'
+      });
+      svg.appendChild(botBracket);
+
+      const botLabelBg = createSvgEl('rect', {
+        x: ox + actualSpan / 2 - 88,
+        y: botY + 6,
+        width: 176,
+        height: 28,
+        fill: allPlaced ? getCssVar('--primary-container') : getCssVar('--surface-container'),
+        stroke: getCssVar('--outline'),
+        'stroke-width': 2
+      });
+      svg.appendChild(botLabelBg);
+
+      const botLabel = createSvgEl('text', {
+        x: ox + actualSpan / 2,
+        y: botY + 25,
+        'text-anchor': 'middle',
+        'font-size': 14,
+        class: 'svg-label-dark'
+      });
+      const sideExpr = `x + ${fmtNum(2 * w)}`;
+      botLabel.textContent = allPlaced && Math.abs(curX - p.xSol) < 0.01
+        ? `${sideExpr} = ${p.sideSol}  ⇒  x = ${p.xSol}`
+        : `Կողմ՝ ${sideExpr} = ${fmtNum(totalUnits)}`;
+      svg.appendChild(botLabel);
+
+      // Right total area indicator when completed or cross formed
+      const rightX = ox + actualSpan + 16;
+      const rightBracket = createSvgEl('path', {
+        d: `M ${rightX - 5} ${oy} L ${rightX} ${oy} L ${rightX} ${oy + actualSpan} L ${rightX - 5} ${oy + actualSpan}`,
+        class: allPlaced ? 'svg-bracket-accent' : 'svg-bracket'
+      });
+      svg.appendChild(rightBracket);
+
+      const areaTxt = createSvgEl('text', {
+        x: rightX + 8,
+        y: oy + actualSpan / 2 + 5,
+        'text-anchor': 'start',
+        'font-size': 14,
+        class: 'svg-label-dark'
+      });
+      areaTxt.textContent = allPlaced
+        ? `S = ${fmtNum(totalUnits * totalUnits)}`
+        : crossPlaced
+          ? `Խաչ = ${fmtNum(curX * curX + p.b * curX)}`
+          : `S = ?`;
+      svg.appendChild(areaTxt);
+    }
+
+    function updateUiPanels() {
+      const p = getPreset();
+      const counts = getCounts();
+      const curX = appState.testX;
+      const centerArea = counts.centerPlaced ? curX * curX : 0;
+      const armsArea = counts.armPlaced * p.w * curX;
+      const crossArea = centerArea + armsArea;
+      const cornersArea = counts.cornerPlaced * p.cornerArea;
+      const totalAssembled = crossArea + cornersArea;
+      const isSolved = appState.placedSlots.length === 9 && Math.abs(curX - p.xSol) < 0.01;
+      const isCrossComplete = counts.centerPlaced === 1 && counts.armPlaced === 4;
+
+      // Preset button active states
+      Object.keys(PRESETS).forEach(function (key) {
+        const btn = document.getElementById('preset-' + key);
+        if (btn) {
+          btn.classList.toggle('btn-active', key === appState.presetId);
+        }
+      });
+
+      // Hero figures
+      const statArea = document.getElementById('stat-area');
+      const statSide = document.getElementById('stat-side');
+      const statX = document.getElementById('stat-x');
+      const statXTile = document.getElementById('stat-x-tile');
+      if (statArea) statArea.textContent = `${fmtNum(totalAssembled)} / ${p.totalArea}`;
+      if (statSide) statSide.textContent = appState.placedSlots.length === 9
+        ? `x + ${fmtNum(2 * p.w)} = ${p.sideSol}`
+        : `x + ${fmtNum(2 * p.w)}`;
+      if (statX) statX.textContent = isSolved ? `x = ${p.xSol}` : `?`;
+      if (statXTile) statXTile.classList.toggle('figure-tile--solved', isSolved);
+
+      // Board title & banner
+      const boardTitle = document.getElementById('board-eq-title');
+      if (boardTitle) {
+        boardTitle.innerHTML = `Հավասարում՝ <span class="math">${p.formula}</span>`;
+      }
+
+      const banner = document.getElementById('stage-banner');
+      if (banner) {
+        banner.classList.remove('is-cross', 'is-complete');
+        if (appState.placedSlots.length === 9) {
+          banner.classList.add('is-complete');
+          if (Math.abs(curX - p.xSol) < 0.01) {
+            banner.innerHTML = `<span>Քառակուսին լրացված է (<span class="math">${p.c} + ${p.cornersTotal} = ${p.totalArea}</span>)։ Կողմը՝ <span class="math">${p.sideFormula} ⇒ x = ${p.xSol}</span>։</span>`;
+          } else {
+            banner.innerHTML = `<span>Քառակուսին հավաքված է, բայց <span class="math">x = ${fmtNum(curX)}</span> դեպքում խաչը <span class="math">${fmtNum(curX * curX + p.b * curX)}</span> է (<span class="math">${p.c}</span>-ի փոխարեն)։ Տեղադրի՛ր <span class="math">x = ${p.xSol}</span>։</span>`;
+          }
+        } else if (isCrossComplete) {
+          banner.classList.add('is-cross');
+          banner.innerHTML = `<span>Խաչաձև պատկերը պատրաստ է (մակերեսը՝ <span class="math">${fmtNum(crossArea)}</span>)։ Այժմ լրացրու՛ <span class="math">4</span> դատարկ անկյունները՝ մինչև լրիվ քառակուսի։</span>`;
+        } else {
+          banner.innerHTML = `<span>«${p.phrase}» — տեղադրի՛ր <span class="math">x²</span>-ը և <span class="math">4</span> հատ <span class="math">${fmtNum(p.w)}x</span> ուղղանկյուն։</span>`;
+        }
+      }
+
+      // Tray counters & labels
+      const trayArmSwatch = document.getElementById('tray-arm-swatch');
+      const trayArmTitle = document.getElementById('tray-arm-title');
+      const trayCornerSwatch = document.getElementById('tray-corner-swatch');
+      const trayCornerTitle = document.getElementById('tray-corner-title');
+      const countCenter = document.getElementById('count-center');
+      const countArm = document.getElementById('count-arm');
+      const countCorner = document.getElementById('count-corner');
+      const trayCenterBtn = document.getElementById('tray-center');
+      const trayArmBtn = document.getElementById('tray-arm');
+      const trayCornerBtn = document.getElementById('tray-corner');
+
+      if (trayArmSwatch) trayArmSwatch.textContent = `${fmtNum(p.w)}x`;
+      if (trayArmTitle) trayArmTitle.textContent = `Ուղղանկյուն (${fmtNum(p.w)} × x)`;
+      if (trayCornerSwatch) trayCornerSwatch.textContent = `${fmtNum(p.cornerArea)}`;
+      if (trayCornerTitle) trayCornerTitle.textContent = `Անկյուն (${fmtNum(p.w)} × ${fmtNum(p.w)})`;
+      if (countCenter) countCenter.textContent = `${counts.centerLeft} / 1`;
+      if (countArm) countArm.textContent = `${counts.armLeft} / 4`;
+      if (countCorner) countCorner.textContent = `${counts.cornerLeft} / 4`;
+
+      if (trayCenterBtn) {
+        trayCenterBtn.disabled = counts.centerLeft === 0;
+        trayCenterBtn.classList.toggle('is-selected', appState.selectedTrayType === 'center' && counts.centerLeft > 0);
+      }
+      if (trayArmBtn) {
+        trayArmBtn.disabled = counts.armLeft === 0;
+        trayArmBtn.classList.toggle('is-selected', appState.selectedTrayType === 'arm' && counts.armLeft > 0);
+      }
+      if (trayCornerBtn) {
+        trayCornerBtn.disabled = counts.cornerLeft === 0;
+        trayCornerBtn.classList.toggle('is-selected', appState.selectedTrayType === 'corner' && counts.cornerLeft > 0);
+      }
+
+      // Guided step buttons text & status
+      const step2Title = document.getElementById('step2-title');
+      const step2Desc = document.getElementById('step2-desc');
+      const step3Title = document.getElementById('step3-title');
+      const step4Title = document.getElementById('step4-title');
+      const step4Desc = document.getElementById('step4-desc');
+      if (step2Title) step2Title.innerHTML = `Կցի՛ր <span class="math">4</span> հատ <span class="math">${fmtNum(p.w)}x</span> ուղղանկյուն`;
+      if (step2Desc) step2Desc.innerHTML = `Բաժանելով <span class="math">${p.b}x</span>-ը <span class="math">4</span> մասի՝ խաչի մակերեսը դառնում է <span class="math">${p.c}</span>։`;
+      if (step3Title) step3Title.innerHTML = `Լրացրու՛ <span class="math">4</span> անկյունը (<span class="math">4 × ${fmtNum(p.cornerArea)} = ${p.cornersTotal}</span>)`;
+      if (step4Title) step4Title.innerHTML = `Հաշվի՛ր կողմը՝ <span class="math">${p.sideFormula} ⇒ x = ${p.xSol}</span>`;
+      if (step4Desc) step4Desc.innerHTML = `Մեծ քառակուսու մակերեսը՝ <span class="math">${p.c} + ${p.cornersTotal} = ${p.totalArea}</span>, կողմը՝ <span class="math">√${p.totalArea} = ${p.sideSol}</span>։`;
+
+      const step1Done = counts.centerPlaced === 1;
+      const step2Done = step1Done && counts.armPlaced === 4;
+      const step3Done = step2Done && counts.cornerPlaced === 4;
+      const step4Done = isSolved;
+
+      const stepStates = [step1Done, step2Done, step3Done, step4Done];
+      let firstUndoneFound = false;
+      stepStates.forEach(function (done, idx) {
+        const btn = document.getElementById('step-btn-' + (idx + 1));
+        if (!btn) return;
+        btn.classList.toggle('is-done', done);
+        if (!done && !firstUndoneFound) {
+          btn.classList.add('is-current');
+          firstUndoneFound = true;
+        } else {
+          btn.classList.remove('is-current');
+        }
+      });
+
+      // Ledger
+      const lCenter = document.getElementById('ledger-center');
+      const lArmsLbl = document.getElementById('ledger-arms-label');
+      const lArms = document.getElementById('ledger-arms');
+      const lCross = document.getElementById('ledger-cross');
+      const lCornersLbl = document.getElementById('ledger-corners-label');
+      const lCorners = document.getElementById('ledger-corners');
+      const lTotal = document.getElementById('ledger-total');
+
+      if (lCenter) lCenter.textContent = fmtNum(centerArea);
+      if (lArmsLbl) lArmsLbl.innerHTML = `Չորս ուղղանկյուն (<span class="math">${counts.armPlaced}/4 × ${fmtNum(p.w)}x</span>)`;
+      if (lArms) lArms.textContent = fmtNum(armsArea);
+      if (lCross) lCross.textContent = `${fmtNum(crossArea)} / ${p.c}`;
+      if (lCornersLbl) lCornersLbl.innerHTML = `Չորս անկյուն (<span class="math">${counts.cornerPlaced}/4 × ${fmtNum(p.cornerArea)}</span>)`;
+      if (lCorners) lCorners.textContent = `${fmtNum(cornersArea)} / ${p.cornersTotal}`;
+      if (lTotal) lTotal.textContent = `${fmtNum(totalAssembled)} / ${p.totalArea}`;
+
+      // Slider & Live test readout
+      const sliderEl = document.getElementById('slider-test-x');
+      const numEl = document.getElementById('input-test-x');
+      if (sliderEl) sliderEl.value = String(curX);
+      if (numEl) numEl.value = String(curX);
+
+      const testCross = curX * curX + p.b * curX;
+      const testTotal = testCross + p.cornersTotal;
+      const testReadout = document.getElementById('live-test-readout');
+      const isMatch = Math.abs(testCross - p.c) < 0.01;
+      if (testReadout) {
+        testReadout.classList.toggle('is-match', isMatch);
+        testReadout.innerHTML = isMatch
+          ? `Երբ <span class="math">x = ${fmtNum(curX)}</span>՝ խաչի մակերեսը = <span class="math">${fmtNum(curX)}² + ${p.b}(${fmtNum(curX)}) = ${fmtNum(testCross)}</span> (Ճիշտ է, մեծ քառակուսին՝ <span class="math">${p.sideSol} × ${p.sideSol} = ${p.totalArea}</span>)`
+          : `Երբ <span class="math">x = ${fmtNum(curX)}</span>՝ խաչի մակերեսը = <span class="math">${fmtNum(curX)}² + ${p.b}(${fmtNum(curX)}) = ${fmtNum(testCross)}</span> (Նպատակը՝ <span class="math">${p.c}</span>, մեծ քառակուսին՝ <span class="math">${fmtNum(testTotal)}</span>)`;
+      }
+    }
+
+    function renderBlueprint() {
+      const p = getPreset();
+      const s = appState.blueprintScale;
+      const bpEq = document.getElementById('bp-eq-text');
+      if (bpEq) bpEq.textContent = p.formula;
+
+      [1, 1.5, 2].forEach(function (val) {
+        const btn = document.getElementById('scale-' + val);
+        if (btn) btn.classList.toggle('btn-active', appState.blueprintScale === val);
+      });
+
+      const specCenter = document.getElementById('spec-center');
+      const specArm = document.getElementById('spec-arm');
+      const specCorner = document.getElementById('spec-corner');
+      const specTotal = document.getElementById('spec-total');
+
+      const xCm = fmtNum(p.xSol * s);
+      const wCm = fmtNum(p.w * s);
+      const totCm = fmtNum(p.sideSol * s);
+
+      if (specCenter) specCenter.textContent = `${xCm} սմ × ${xCm} սմ (մակերես՝ ${p.xSol * p.xSol})`;
+      if (specArm) specArm.textContent = `${xCm} սմ × ${wCm} սմ (մակերես՝ ${fmtNum(p.w * p.xSol)})`;
+      if (specCorner) specCorner.textContent = `${wCm} սմ × ${wCm} սմ (մակերես՝ ${fmtNum(p.cornerArea)})`;
+      if (specTotal) specTotal.textContent = `${totCm} սմ × ${totCm} սմ (մակերես՝ ${p.totalArea})`;
+
+      const svg = document.getElementById('blueprint-svg');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      // Header inside printable sheet
+      const titleTxt = createSvgEl('text', {
+        x: 24,
+        y: 34,
+        'font-size': 18,
+        class: 'svg-label-dark'
+      });
+      titleTxt.textContent = `Կտրման կաղապար՝ ${p.formula} (Մասշտաբ՝ 1 միավոր = ${fmtNum(s)} սմ)`;
+      svg.appendChild(titleTxt);
+
+      const subTxt = createSvgEl('text', {
+        x: 24,
+        y: 56,
+        'font-size': 12.5,
+        class: 'svg-label-muted'
+      });
+      subTxt.textContent = `Կտրել կետագծերով ✂ · Ստվարաթղթից 9 կտոր (1 հատ x², 4 հատ ${fmtNum(p.w)}x, 4 հատ ${fmtNum(p.w)}×${fmtNum(p.w)}) + Հավաքման հիմք`;
+      svg.appendChild(subTxt);
+
+      // Left half: Assembly Base Mat
+      const unitPx = 28;
+      const matOx = 42;
+      const matOy = 104;
+      const matSide = p.sideSol * unitPx;
+      const wPx = p.w * unitPx;
+      const xPx = p.xSol * unitPx;
+
+      const matLabel = createSvgEl('text', {
+        x: matOx,
+        y: matOy - 14,
+        'font-size': 13,
+        class: 'svg-label-dark'
+      });
+      matLabel.textContent = `Հավաքման հիմք (${totCm} × ${totCm} սմ)`;
+      svg.appendChild(matLabel);
+
+      const matOuter = createSvgEl('rect', {
+        x: matOx,
+        y: matOy,
+        width: matSide,
+        height: matSide,
+        fill: getCssVar('--background'),
+        stroke: getCssVar('--outline'),
+        'stroke-width': 2.5
+      });
+      svg.appendChild(matOuter);
+
+      // Guide grid inside base mat
+      const gLines = [wPx, wPx + xPx];
+      gLines.forEach(function (offset) {
+        svg.appendChild(createSvgEl('line', {
+          x1: matOx + offset, y1: matOy, x2: matOx + offset, y2: matOy + matSide,
+          stroke: getCssVar('--outline-variant'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+        }));
+        svg.appendChild(createSvgEl('line', {
+          x1: matOx, y1: matOy + offset, x2: matOx + matSide, y2: matOy + offset,
+          stroke: getCssVar('--outline-variant'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+        }));
+      });
+
+      const matCenterText = createSvgEl('text', {
+        x: matOx + matSide / 2,
+        y: matOy + matSide / 2 + 5,
+        'text-anchor': 'middle',
+        'font-size': 15,
+        class: 'svg-label-muted'
+      });
+      matCenterText.textContent = `x²`;
+      svg.appendChild(matCenterText);
+
+      // Right half: Cutout pieces laid out with scissor dashed lines
+      const cutOx = 390;
+      const cutOy = 96;
+
+      // 1x Central x² piece
+      const cSize = Math.max(58, Math.min(110, xPx * 1.1));
+      const cRect = createSvgEl('rect', {
+        x: cutOx,
+        y: cutOy,
+        width: cSize,
+        height: cSize,
+        fill: getCssVar('--primary-container'),
+        stroke: getCssVar('--outline'),
+        'stroke-width': 2,
+        'stroke-dasharray': '7 4'
+      });
+      svg.appendChild(cRect);
+
+      const cTxt = createSvgEl('text', {
+        x: cutOx + cSize / 2,
+        y: cutOy + cSize / 2 - 2,
+        'text-anchor': 'middle',
+        'font-size': 16,
+        class: 'svg-label-dark'
+      });
+      cTxt.textContent = `x² (${p.xSol * p.xSol})`;
+      svg.appendChild(cTxt);
+
+      const cDim = createSvgEl('text', {
+        x: cutOx + cSize / 2,
+        y: cutOy + cSize / 2 + 16,
+        'text-anchor': 'middle',
+        'font-size': 11,
+        class: 'svg-label-dark'
+      });
+      cDim.textContent = `${xCm} × ${xCm} սմ`;
+      svg.appendChild(cDim);
+
+      const cCap = createSvgEl('text', {
+        x: cutOx,
+        y: cutOy + cSize + 18,
+        'font-size': 12,
+        class: 'svg-label-dark'
+      });
+      cCap.textContent = `✂ 1 հատ x²`;
+      svg.appendChild(cCap);
+
+      // 4x Rectangular arms
+      const armW = 92;
+      const armH = 62;
+      const armBaseX = cutOx + cSize + 36;
+      const armBaseY = cutOy;
+      for (let i = 0; i < 4; i++) {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const ax = armBaseX + col * (armW + 14);
+        const ay = armBaseY + row * (armH + 14);
+
+        svg.appendChild(createSvgEl('rect', {
+          x: ax,
+          y: ay,
+          width: armW,
+          height: armH,
+          fill: getCssVar('--tertiary'),
+          stroke: getCssVar('--outline'),
+          'stroke-width': 2,
+          'stroke-dasharray': '7 4'
+        }));
+
+        const aTxt = createSvgEl('text', {
+          x: ax + armW / 2,
+          y: ay + armH / 2 - 2,
+          'text-anchor': 'middle',
+          'font-size': 13,
+          class: 'svg-label-light'
+        });
+        aTxt.textContent = `${fmtNum(p.w)}x`;
+        svg.appendChild(aTxt);
+
+        const aDim = createSvgEl('text', {
+          x: ax + armW / 2,
+          y: ay + armH / 2 + 15,
+          'text-anchor': 'middle',
+          'font-size': 10.5,
+          class: 'svg-label-light'
+        });
+        aDim.textContent = `${xCm}×${wCm} սմ`;
+        svg.appendChild(aDim);
+      }
+
+      const armCap = createSvgEl('text', {
+        x: armBaseX,
+        y: armBaseY + 2 * (armH + 14) + 6,
+        'font-size': 12,
+        class: 'svg-label-dark'
+      });
+      armCap.textContent = `✂ 4 հատ ուղղանկյուն (${xCm} × ${wCm} սմ)`;
+      svg.appendChild(armCap);
+
+      // 4x Corner squares
+      const corSize = 72;
+      const corBaseX = cutOx;
+      const corBaseY = cutOy + 186;
+      for (let j = 0; j < 4; j++) {
+        const cx = corBaseX + j * (corSize + 18);
+        const cy = corBaseY;
+
+        svg.appendChild(createSvgEl('rect', {
+          x: cx,
+          y: cy,
+          width: corSize,
+          height: corSize,
+          fill: getCssVar('--secondary'),
+          stroke: getCssVar('--outline'),
+          'stroke-width': 2,
+          'stroke-dasharray': '7 4'
+        }));
+
+        svg.appendChild(createSvgEl('rect', {
+          x: cx + 8,
+          y: cy + 16,
+          width: corSize - 16,
+          height: 38,
+          fill: getCssVar('--background'),
+          stroke: getCssVar('--outline'),
+          'stroke-width': 1.5
+        }));
+
+        const corTxt = createSvgEl('text', {
+          x: cx + corSize / 2,
+          y: cy + 33,
+          'text-anchor': 'middle',
+          'font-size': 12,
+          class: 'svg-label-dark'
+        });
+        corTxt.textContent = `${fmtNum(p.cornerArea)}`;
+        svg.appendChild(corTxt);
+
+        const corDim = createSvgEl('text', {
+          x: cx + corSize / 2,
+          y: cy + 48,
+          'text-anchor': 'middle',
+          'font-size': 10,
+          class: 'svg-label-dark'
+        });
+        corDim.textContent = `${wCm}×${wCm}`;
+        svg.appendChild(corDim);
+      }
+
+      const corCap = createSvgEl('text', {
+        x: corBaseX,
+        y: corBaseY + corSize + 22,
+        'font-size': 12,
+        class: 'svg-label-dark'
+      });
+      corCap.textContent = `✂ 4 հատ անկյունային քառակուսի (${wCm} × ${wCm} սմ)`;
+      svg.appendChild(corCap);
+
+      // Calibration ruler bar at bottom
+      const rulerY = 472;
+      svg.appendChild(createSvgEl('line', {
+        x1: 24, y1: rulerY, x2: 124, y2: rulerY,
+        stroke: getCssVar('--outline'), 'stroke-width': 2.5
+      }));
+      svg.appendChild(createSvgEl('line', {
+        x1: 24, y1: rulerY - 7, x2: 24, y2: rulerY + 7,
+        stroke: getCssVar('--outline'), 'stroke-width': 2.5
+      }));
+      svg.appendChild(createSvgEl('line', {
+        x1: 124, y1: rulerY - 7, x2: 124, y2: rulerY + 7,
+        stroke: getCssVar('--outline'), 'stroke-width': 2.5
+      }));
+      const rulerTxt = createSvgEl('text', {
+        x: 136,
+        y: rulerY + 4,
+        'font-size': 12,
+        class: 'svg-label-dark'
+      });
+      rulerTxt.textContent = `Ստուգիչ մասշտաբային գիծ · Հավասարման լուծում՝ ${p.sideFormula} ⇒ x = ${p.xSol}`;
+      svg.appendChild(rulerTxt);
+    }
+
+    function renderQuizState() {
+      QUIZ_DATA.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const card = document.querySelector('.quiz-card[data-q="' + qIdx + '"]');
+        const fb = document.getElementById('quiz-fb-' + qIdx);
+        if (!card || !fb) return;
+
+        const opts = card.querySelectorAll('.quiz-opt');
+        opts.forEach(function (btn, oIdx) {
+          btn.classList.remove('is-correct', 'is-wrong');
+          if (chosen === oIdx) {
+            btn.classList.add(oIdx === q.correct ? 'is-correct' : 'is-wrong');
+          }
+        });
+
+        if (typeof chosen === 'number') {
+          fb.textContent = chosen === q.correct ? q.okMsg : q.badMsg;
+        } else {
+          fb.textContent = ``;
+        }
+      });
+    }
+
+    function renderAll() {
+      renderPuzzleSvg();
+      updateUiPanels();
+      renderBlueprint();
+      renderQuizState();
+    }
+
+    /* Interactive handlers (hoisted function declarations) */
+    function selectPreset(presetId) {
+      if (!PRESETS[presetId]) return;
+      appState.presetId = presetId;
+      appState.placedSlots = [];
+      appState.selectedTrayType = null;
+      appState.testX = PRESETS[presetId].xSol;
+      renderAll();
+      persistState();
+    }
+
+    function placePieceInSlot(slotId) {
+      if (!appState.placedSlots.includes(slotId)) {
+        appState.placedSlots.push(slotId);
+      }
+      appState.selectedTrayType = null;
+      renderAll();
+      persistState();
+    }
+
+    function handleSlotClick(slotId) {
+      const slot = SLOTS.find(function (s) { return s.id === slotId; });
+      if (!slot) return;
+      const idx = appState.placedSlots.indexOf(slotId);
+      if (idx !== -1) {
+        // Remove piece if clicked while already placed
+        appState.placedSlots.splice(idx, 1);
+        renderAll();
+        persistState();
+        return;
+      }
+      // Place directly if matching tray type is selected or always allow clicking an empty slot to snap that piece
+      placePieceInSlot(slotId);
+    }
+
+    function snapNextOfType(pieceType) {
+      const target = SLOTS.find(function (s) {
+        return s.type === pieceType && !appState.placedSlots.includes(s.id);
+      });
+      if (target) {
+        placePieceInSlot(target.id);
+      }
+    }
+
+    function triggerGuidedStep(stepNum) {
+      if (stepNum === 1) {
+        if (!appState.placedSlots.includes('center')) {
+          appState.placedSlots.push('center');
+        }
+      } else if (stepNum === 2) {
+        if (!appState.placedSlots.includes('center')) appState.placedSlots.push('center');
+        SLOTS.filter(function (s) { return s.type === 'arm'; }).forEach(function (s) {
+          if (!appState.placedSlots.includes(s.id)) appState.placedSlots.push(s.id);
+        });
+      } else if (stepNum === 3 || stepNum === 4) {
+        SLOTS.forEach(function (s) {
+          if (!appState.placedSlots.includes(s.id)) appState.placedSlots.push(s.id);
+        });
+        if (stepNum === 4) {
+          appState.testX = getPreset().xSol;
+        }
+      }
+      appState.selectedTrayType = null;
+      renderAll();
+      persistState();
+    }
+
+    function assembleAllSteps() {
+      triggerGuidedStep(4);
+    }
+
+    function handleResetBoard(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Հաստատե՞լ մաքրումը`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg> Սկսել նորից`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg> Սկսել նորից`;
+      appState.placedSlots = [];
+      appState.selectedTrayType = null;
+      renderAll();
+      persistState();
+    }
+
+    function syncXFromSlider(val) {
+      const parsed = parseFloat(val);
+      if (Number.isNaN(parsed)) return;
+      appState.testX = Math.min(6, Math.max(1, parsed));
+      const numEl = document.getElementById('input-test-x');
+      if (numEl) numEl.value = String(appState.testX);
+      renderPuzzleSvg();
+      updateUiPanels();
+      persistState();
+    }
+
+    function syncXFromNumber(val) {
+      const parsed = parseFloat(val);
+      if (Number.isNaN(parsed)) return;
+      appState.testX = Math.min(6, Math.max(1, parsed));
+      const sliderEl = document.getElementById('slider-test-x');
+      if (sliderEl) sliderEl.value = String(appState.testX);
+      renderPuzzleSvg();
+      updateUiPanels();
+      persistState();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      renderQuizState();
+      persistState();
+    }
+
+    function setBlueprintScale(scaleVal) {
+      appState.blueprintScale = scaleVal;
+      renderBlueprint();
+      persistState();
+    }
+
+    function printBlueprint() {
+      window.print();
+    }
+
+    function downloadBlueprintPng() {
+      const svg = document.getElementById('blueprint-svg');
+      if (!svg) return;
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1640;
+        canvas.height = 1040;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        ctx.fillStyle = getCssVar('--on-primary') || '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const base64 = dataUrl.split(',')[1];
+        const filename = `al-khwarizmi-${appState.presetId}.png`;
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: base64,
+            contentType: 'image/png',
+            encoding: 'base64',
+            filename: filename
+          });
+        } else {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      };
+      img.src = url;
+    }
+
+    /* Pointer Drag-and-Drop setup for tray pieces */
+    function initTrayDragAndDrop() {
+      const trayButtons = document.querySelectorAll('.tray-piece');
+      trayButtons.forEach(function (btn) {
+        btn.addEventListener('pointerdown', function (ev) {
+          if (btn.disabled) return;
+          const pieceType = btn.dataset.pieceType;
+          if (!pieceType) return;
+          ev.preventDefault();
+
+          const p = getPreset();
+          const ghost = document.createElement('div');
+          ghost.className = 'drag-ghost';
+          if (pieceType === 'center') {
+            ghost.style.width = '76px';
+            ghost.style.height = '76px';
+            ghost.style.background = getCssVar('--primary-container');
+            ghost.style.color = getCssVar('--on-primary-container');
+            ghost.textContent = `x²`;
+          } else if (pieceType === 'arm') {
+            ghost.style.width = '78px';
+            ghost.style.height = '44px';
+            ghost.style.background = getCssVar('--tertiary');
+            ghost.style.color = getCssVar('--on-tertiary');
+            ghost.textContent = `${fmtNum(p.w)}x`;
+          } else {
+            ghost.style.width = '56px';
+            ghost.style.height = '56px';
+            ghost.style.background = getCssVar('--secondary');
+            ghost.style.color = getCssVar('--on-primary');
+            ghost.textContent = `${fmtNum(p.cornerArea)}`;
+          }
+
+          dragSession = {
+            pieceType: pieceType,
+            startX: ev.clientX,
+            startY: ev.clientY,
+            moved: false,
+            ghost: ghost,
+            hoveredSlotId: null
+          };
+
+          renderPuzzleSvg();
+        });
+      });
+
+      window.addEventListener('pointermove', function (ev) {
+        if (!dragSession) return;
+        const dx = ev.clientX - dragSession.startX;
+        const dy = ev.clientY - dragSession.startY;
+        if (!dragSession.moved && Math.hypot(dx, dy) > 6) {
+          dragSession.moved = true;
+          document.body.appendChild(dragSession.ghost);
+        }
+        if (!dragSession.moved) return;
+
+        const gw = dragSession.ghost.offsetWidth || 64;
+        const gh = dragSession.ghost.offsetHeight || 64;
+        dragSession.ghost.style.transform = `translate3d(${ev.clientX - gw / 2}px, ${ev.clientY - gh / 2}px, 0)`;
+
+        let foundSlot = null;
+        const slotEls = document.querySelectorAll('.slot-target:not(.is-placed)');
+        slotEls.forEach(function (el) {
+          const sType = el.getAttribute('data-slot-type');
+          if (sType !== dragSession.pieceType) {
+            el.classList.remove('is-drop-hover');
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          const pad = 10;
+          const inside = ev.clientX >= rect.left - pad &&
+            ev.clientX <= rect.right + pad &&
+            ev.clientY >= rect.top - pad &&
+            ev.clientY <= rect.bottom + pad;
+          if (inside) {
+            foundSlot = el.getAttribute('data-slot-id');
+            el.classList.add('is-drop-hover');
+          } else {
+            el.classList.remove('is-drop-hover');
+          }
+        });
+        dragSession.hoveredSlotId = foundSlot;
+      });
+
+      window.addEventListener('pointerup', function () {
+        if (!dragSession) return;
+        const session = dragSession;
+        dragSession = null;
+        if (session.ghost && session.ghost.parentNode) {
+          session.ghost.parentNode.removeChild(session.ghost);
+        }
+
+        if (!session.moved) {
+          // Click/tap behavior: snap next matching piece immediately
+          snapNextOfType(session.pieceType);
+          return;
+        }
+
+        if (session.hoveredSlotId) {
+          placePieceInSlot(session.hoveredSlotId);
+        } else {
+          renderPuzzleSvg();
+        }
+      });
+
+      // Keyboard support on tray pieces
+      trayButtons.forEach(function (btn) {
+        btn.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            const pieceType = btn.dataset.pieceType;
+            if (pieceType) snapNextOfType(pieceType);
+          }
+        });
+      });
+    }
+
+    async function initApp() {
+      initTrayDragAndDrop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.presetId && PRESETS[saved.presetId]) {
+              appState.presetId = saved.presetId;
+            }
+            if (Array.isArray(saved.placedSlots)) {
+              appState.placedSlots = saved.placedSlots.filter(function (id) {
+                return SLOTS.some(function (s) { return s.id === id; });
+              });
+            }
+            if (typeof saved.testX === 'number' && !Number.isNaN(saved.testX)) {
+              appState.testX = Math.min(6, Math.max(1, saved.testX));
+            } else {
+              appState.testX = getPreset().xSol;
+            }
+            if ([1, 1.5, 2].includes(saved.blueprintScale)) {
+              appState.blueprintScale = saved.blueprintScale;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Fall back to default state gracefully
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
